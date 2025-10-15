@@ -1,0 +1,48 @@
+    <table class="table table-sm fordon-table-layout">
+        <thead>
+            <tr>
+                <th class="column-10"></th>
+                <th class="column-18">Fordonstyp</th>
+                <th class="column-18">Regnr</th>
+                <th class="column-30">Tillverkare</th>
+                <th class="column-18">Årsmodell</th>
+                <th class="column-pdf-button"><div></div></th>
+            </tr>
+        </thead>
+        <tbody>
+            <!--TODO: Radnummer behöver räknas ut annorlunda sedan i kombination med sidnummer-->
+            @for (row of searchResultRows; let i = $index; track $index)
+            {
+                <tr class="table-row" (click)="expandRow(i)" [class.odd-row]="!(i % 2)" [class.is-expanded]="row.isExpanded">
+                    <td data-cell="Radnr:">{{ i+1}}</td>
+                    <td data-cell="Fordonstyp:">{{ row.fordonstyp }}</td>
+                    <td data-cell="Reg.nr:">{{ row.regNr }}</td>
+                    <td data-cell="Tillverkare:">{{ row.tillverkare }}</td>
+                    <td data-cell="Årsmodell">{{ row.tillverkningsar }}</td>
+                    <td id="pdf-knapp" data-cell="">
+                        <a class="btn btn-sm" href="#" target="_blank" title="Visa PDF">PDF</a>
+                    </td>
+                </tr>
+                @if (row.isExpanded) {
+                    <tr [class.is-expanded]="row.isExpanded">
+                        <td></td>
+                        <td colspan="4">
+                            <div>
+                                <div>Arkiv: Bla bla bla</div>
+                                <div>Referenskod: Bla bla bla</div>
+                                <div>Bildid:  Bla bla bla</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>
+                                <div>
+                                    <button class="btn btn-sm arkis-button" title="Visa bild">Bild</button>
+                                </div>
+                                <a class="link-text" title="Skicka in felrapport för granskning">Rapportera fel</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>

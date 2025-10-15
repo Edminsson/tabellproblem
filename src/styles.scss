@@ -1,1 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
+
+@use 'bootstrap/scss/functions';
+
+// Våra egna overrides på bootstrap-variabler
+$table-hover-bg: #f9e4a1;
+$toast-max-width: 90vw;
+$toast-font-size: 1rem;
+
+/* Importing Bootstrap SCSS file. */
+@use 'bootstrap/scss/bootstrap' with (
+  $table-hover-bg: $table-hover-bg,
+  $toast-max-width: $toast-max-width,
+  $toast-font-size: $toast-font-size
+);
+
+::placeholder {
+  color: rgb(172, 171, 171) !important;
+}
+
+.pagination {
+   --bs-pagination-focus-box-shadow: 0 0 0 0;
+   --bs-pagination-focus-bg: 0 0 0 0;
+}
+
+.fordon19401972-tooltip .tooltip-inner{
+  min-width: 210px;
+}

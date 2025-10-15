@@ -1,0 +1,176 @@
+.pdf-button, .pdf-clicked-button {
+    padding-top: 0;
+    padding-bottom: 0;
+    min-width: 70px;
+    color: #ffffff;
+
+    &:active {
+        background: #0d5c91;
+        color: #ffffff;
+    }
+}
+
+.pdf-button {
+    background: #0d5c91;
+}
+
+.pdf-clicked-button {
+    background: hsl(204.09deg 90% 50%);
+}
+
+.arkis-button {
+    padding-top: 0;
+    padding-bottom: 0;
+    min-width: 70px;
+    background-color: #8cb365;
+}
+
+.fordon-table-layout {
+    table-layout: fixed;
+    width: 70%;
+    > tbody > tr.table-row:hover > * {
+        --bs-table-color-state: var(--bs-table-hover-color);
+        --bs-table-bg-state: var(--bs-table-hover-bg);
+    }
+    > tbody > tr > td a {
+        font-size: 0.95rem;
+    }
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table-row:hover {
+    cursor: pointer;
+}
+
+.odd-row td {
+    background-color: var(--bs-table-striped-bg);
+}
+
+.is-expanded td {
+    background-color: #fdf4d9;
+    border-color: #fdf4d9;
+}
+
+.column-10 {
+    width: 10%;
+}
+
+.column-18 {
+    width: 18%;
+}
+
+.column-30 {
+    width: 30%;
+}
+
+.column-pdf-button {
+    width: 110px;
+    min-width: 110px;
+}
+
+.link-text {
+    text-decoration: underline;
+    white-space: nowrap;
+    font-size: 1rem !important;
+    
+    &:hover {
+        cursor: pointer;
+    }
+}
+
+/* Överkant på första raden i paret */
+.table-row.is-expanded td {
+  border-top: 1px solid #F0B600;
+}
+
+/* Underkant på raden med detaljinformation */
+.is-expanded:not(.table-row) td {
+  border-bottom: 1px solid #F0B600;
+}
+
+.custom-tooltip {
+    font-size: 20px;
+}
+
+.info-image {
+    cursor: pointer;
+    display: block;
+}
+
+.soktips-link {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+@media (max-width: 1200px) {
+    .fordon-table-layout {
+        width: 80%;
+    }
+}
+
+@media (max-width: 992px) {
+    thead::before {
+        content: "Välj sortering:";
+        display: block;
+        margin-bottom: 0.3em;
+    }
+    th:nth-child(1), th:nth-child(6) {
+        display: none;
+    }
+    tr:has(th) {
+        display: grid;
+        grid-template-columns: 10em 10em;
+        gap: 0.3em;
+        margin-bottom: 0.5em;
+    }
+    th {
+        background-color: #0d6efd;
+        color: white;
+        border-radius: 0.4em;
+        font-weight: 400;
+    }
+    .table > :not(caption) > * > * {
+        border-bottom-width: 0;
+    }
+    .column-18, .column-30 {
+        width: 10em;
+    }    
+    
+    td {
+        display: grid;
+        grid-template-columns: 15ch 1fr;
+        padding: 0.15rem 0.5rem;
+        border-bottom-width: 0;
+    }
+    tr.table-row {
+        display: block;
+        margin-top: 0.5rem;
+    }
+    #pdf-knapp {
+        display: grid;
+        grid-template-columns: 15ch 7ch 3ch;
+    }
+    .table-row.is-expanded td {
+        border-top-width: 0;
+    }
+    .is-expanded:not(.table-row) td {
+        border-bottom-width: 0;
+    }    
+    td::before {
+        content: attr(data-cell);
+        font-weight: 700;
+    }
+}
+
+@media (max-width: 600px) {
+    #sok-rensa-knappar {
+        flex-wrap: wrap-reverse;
+    }
+    #lansbokstav {
+        flex: 1 1 100%;
+        margin-left: 0 !important;
+        padding-left: 0.5rem !important;
+        margin-bottom: 1rem;
+    }
+}
